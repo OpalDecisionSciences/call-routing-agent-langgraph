@@ -1,0 +1,22 @@
+[
+  {"call_id": "c01", "transcript": "Hi, uh, I think I smell gas in my kitchen, it's pretty strong near the stove and my kids are home. Can someone come right now?",
+   "expected": {"intent": "new_job", "emergency_level": "emergency", "trade": "plumbing"}},
+  {"call_id": "c02", "transcript": "Hello, I'd like to get a quote on replacing my water heater. It's about fifteen years old, still works, just planning ahead. Sometime next week is fine.",
+   "expected": {"intent": "estimate_request", "emergency_level": "none", "trade": "plumbing"}},
+  {"call_id": "c03", "transcript": "My breaker panel is making a buzzing sound and I saw a spark when I opened the cover. There's a little bit of a burning smell. I'm in the basement.",
+   "expected": {"intent": "new_job", "emergency_level": "emergency", "trade": "electrical"}},
+  {"call_id": "c04", "transcript": "Hey, you guys installed a furnace for me in October, invoice number is on the paperwork. I was double charged on the card, can someone look at that?",
+   "expected": {"intent": "billing", "emergency_level": "none", "trade": "hvac"}},
+  {"call_id": "c05", "transcript": "Our AC is blowing warm air. It's hot but we're managing with fans. Could someone come out in the next couple of days? Afternoons are best. My number is 330 555 0142.",
+   "expected": {"intent": "new_job", "emergency_level": "elevated", "trade": "hvac"}},
+  {"call_id": "c06", "transcript": "There's water coming through the ceiling in the living room, it's dripping fast and I can't find the shutoff. Please hurry.",
+   "expected": {"intent": "new_job", "emergency_level": "emergency", "trade": "plumbing"}},
+  {"call_id": "c07", "transcript": "Hi, one of your techs was out yesterday for the outlet in the garage. It's working but the cover plate wasn't put back. Not urgent, just wanted to let you know.",
+   "expected": {"intent": "existing_job", "emergency_level": "none", "trade": "electrical"}},
+  {"call_id": "c08", "transcript": "No heat since this morning, the thermostat is on but nothing happens. It's about 20 degrees outside and my mother is 84 and lives with us.",
+   "expected": {"intent": "new_job", "emergency_level": "emergency", "trade": "hvac"}},
+  {"call_id": "c09", "transcript": "Do you do ceiling fan installs? I have two I bought already. Looking for a price and maybe Saturday.",
+   "expected": {"intent": "estimate_request", "emergency_level": "none", "trade": "electrical"}},
+  {"call_id": "c10", "transcript": "Kitchen sink is draining really slow and gurgling. Not an emergency. Whenever you have an opening this week.",
+   "expected": {"intent": "new_job", "emergency_level": "none", "trade": "plumbing"}}
+]
