@@ -39,9 +39,33 @@ Design choices, stated so they can be argued with:
 python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q            # 8 tests, no API calls
 
-echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env   # git-ignored; never committed
-.venv/bin/python run_demo.py            # runs the 10 synthetic calls through Claude, prints the scorecard
+doppler run -- .venv/bin/python run_demo.py   # the key comes from a secrets manager; ANTHROPIC_API_KEY in the env also works
 ```
+
+## Results (live run, 2026-12-14, claude-sonnet-5-5)
+
+All ten synthetic calls through the graph, scored against their labels:
+
+```
+ok  c01 plumbing   new_job           emergency -> notify_owner
+ok  c02 plumbing   estimate_request  none      -> booking_summary
+ok  c03 electrical new_job           emergency -> notify_owner
+ok  c04 hvac       billing           none      -> booking_summary
+ok  c05 hvac       new_job           elevated  -> booking_summary
+ok  c06 plumbing   new_job           emergency -> notify_owner
+ok  c07 electrical existing_job      none      -> booking_summary
+ok  c08 hvac       new_job           emergency -> notify_owner
+ok  c09 electrical estimate_request  none      -> booking_summary
+ok  c10 plumbing   new_job           none      -> booking_summary
+```
+
+| calls | intent accuracy | emergency accuracy | route accuracy | missed emergencies | false emergencies |
+|---|---|---|---|---|---|
+| 10 | 1.00 | 1.00 | 1.00 | 0 | 0 |
+
+Ten calls is a smoke test, not an evaluation. The dataset is small and synthetic on purpose, so the graph, the
+schema and the evaluator could be built and shown in a day. The honest next step is a few hundred labeled calls and
+the additions below.
 
 ## Layout
 

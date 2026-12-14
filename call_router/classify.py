@@ -12,10 +12,13 @@ SYSTEM = (
 )
 
 
-def make_anthropic_classifier(model: str = "claude-sonnet-5-5", temperature: float = 0.0) -> ClassifyFn:
-    """Production classifier: Claude with structured output. Reads ANTHROPIC_API_KEY from the environment."""
+def make_anthropic_classifier(model: str = "claude-sonnet-5-5") -> ClassifyFn:
+    """Production classifier: Claude with structured output. Reads ANTHROPIC_API_KEY from the environment.
+
+    Claude 5.5 models accept only the default sampling temperature, and structured output is requested as a
+    JSON schema rather than a forced tool call, which is the supported method on these models."""
     from langchain_anthropic import ChatAnthropic
-    llm = ChatAnthropic(model=model, temperature=temperature).with_structured_output(CallClassification)
+    llm = ChatAnthropic(model=model).with_structured_output(CallClassification, method="json_schema")
 
     def classify(transcript: str) -> CallClassification:
         return llm.invoke([("system", SYSTEM), ("human", transcript)])
